@@ -1,0 +1,22 @@
+[project]
+name = "soft-decoration-catalog"
+version = "0.1.0"
+description = "软装预算目录 MCP Server：54 项软装单价 × 3 档 + 5 风格系数，供 interior-ai-agent 通过 MCP 协议调用"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[project.scripts]
+soft-mcp-server = "src.mcp_server.server:main"
